@@ -65,12 +65,36 @@ Para dados de mercado, documente a evidência das revisões de composição
 histórica, eventos, ajustes e disponibilidade temporal. O verificador confere
 essas declarações, mas não valida sozinho seu conteúdo econômico.
 
+## Auditar o pacote GIR arquivado
+
+```bash
+python -m mtf2 audit-gir-archive private/gir_entry02.zip \
+  --output outputs/gir_archive_audit.json
+```
+
+Para conferir a identidade contra um registro anterior, acrescente
+`--expected-sha256` seguido do hash já registrado para o ZIP. Sem esse registro,
+a identidade permanece pendente. Não use o hash recalculado de um arquivo
+desconhecido como se fosse uma referência independente anterior.
+
+O comando confere os recibos congelados e os dados presentes no arquivo.
+Separa ausência de cotação na grade de ausência em dias de participação no
+universo histórico. Audita benchmarks no snapshot completo e, separadamente,
+na janela de pesquisa já declarada no protocolo arquivado. Não executa ou
+importa os programas incluídos no ZIP. Os detalhes estão em
+[Auditoria de arquivos GIR](docs/archive_audit.md).
+
+O programa foi aplicado ao pacote de pesquisa disponível. A inspeção
+registrou integridade dos arquivos e pendências de qualidade econômica.
+Os dados e relatórios detalhados dessa execução permanecem no acervo privado.
+
 ## Próximas referências
 
 - [Project Brief](docs/project_brief.md)
 - [Estado dos oito módulos](docs/module_status.md)
 - [Inventário de fontes](docs/source_inventory.md)
 - [Preparação da reprodução](docs/baseline_reproduction.md)
+- [Auditoria de arquivos GIR](docs/archive_audit.md)
 - [Registro de referências](registry/baselines.json)
 
 Os documentos públicos são resumos operacionais. Os materiais privados

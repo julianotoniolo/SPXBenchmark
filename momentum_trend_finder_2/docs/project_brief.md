@@ -15,8 +15,10 @@ inclusive quando controles simples superarem a estratégia pesquisada.
 
 ## Entrega atual
 
-Verificador de snapshots OHLCV sem rede, exemplo sintético, testes de corrupção
-de dados, inventário de fontes e registro de referências para reprodução.
+Verificador de snapshots OHLCV e de pacotes GIR sem rede, exemplos sintéticos,
+testes de corrupção de dados, inventário de fontes e registro de referências
+para reprodução. A auditoria de entrada foi aplicada ao pacote GIR arquivado,
+com resultados detalhados preservados no acervo privado e pendências explícitas.
 O benchmark legado da raiz permanece uma referência separada.
 
 ## Diretrizes preservadas

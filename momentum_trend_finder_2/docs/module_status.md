@@ -5,7 +5,7 @@ são marcos diferentes. Não são atribuídos percentuais de conclusão.
 
 | Módulo | Evidência preservada | Próxima pendência |
 | --- | --- | --- |
-| M01 - Data Quality and Source Verification | Base offline de checagem de snapshots implementada; fontes GIR previamente recuperadas | Auditar insumos reais e conciliar eventos, ajustes e universo |
+| M01 - Data Quality and Source Verification | Auditor offline aplicado ao pacote GIR; integridade e cobertura inspecionadas | Conciliar lacunas, calendário independente, eventos, ajustes e metadados dos benchmarks |
 | M02 - Baseline Reproduction | Referências registradas; pacote GIR localizado | Recuperar código/dados originais MTF e verificar condições de reprodução |
 | M03 - Market Regime | Experimentos anteriores preservados | Demonstrar benefício consistente dos filtros e da exposição |
 | M04 - Stock Selection and Relative Strength | Template e proxy RS no GIR; auditoria dos livros existente | Fixar a edição de referência e validar seção transversal e fundamentos históricos |

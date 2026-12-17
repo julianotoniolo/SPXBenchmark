@@ -5,7 +5,8 @@
 - MTF 1.0: reproduzir o cálculo acadêmico exige notebooks/scripts, snapshots,
   configuração e saídas originais. O relatório não substitui esses insumos.
 - GIR Entry01/Entry02: o pacote contém código e dados, mas mantém limitações
-  econômicas. A pasta Entry02 depende da pasta irmã Entry01.
+  econômicas. A auditoria de entrada já inspecionou integridade e cobertura,
+  sem executar estratégias. A pasta Entry02 depende da pasta irmã Entry01.
 - SPXBenchmark: utilitário legado de comparação; não é o motor de carteira MTF.
 
 O registro em ../registry/baselines.json mantém essas identidades separadas.

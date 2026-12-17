@@ -16,7 +16,8 @@
       "id": "gir_entry01_entry02",
       "role": "separate_research_baseline",
       "code_status": "private_archive_located",
-      "data_status": "snapshots_available_economic_review_incomplete",
+      "data_status": "archive_intake_audited_economic_review_incomplete",
+      "data_audit_status": "INCOMPLETE",
       "expected_outputs_status": "archived_results_available",
       "reproduction_status": "not_attempted_in_this_delivery",
       "execution_enabled": false
