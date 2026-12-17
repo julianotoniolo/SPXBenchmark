@@ -7,9 +7,14 @@ O objetivo é investigar uma metodologia inspirada em SEPA/VCP, comparando
 retorno e risco com SPY e QQQ. SPMO e FFTY são controles complementares.
 Superioridade financeira é uma hipótese a testar.
 
-Esta entrega implementa **somente a base de auditoria offline de M01** e
-organiza a preparação de M02. Não executa estratégias nem substitui os
-experimentos anteriores do MTF ou do Global Investment Radar.
+Esta entrega contém a auditoria offline de M01 e o **primeiro núcleo executável
+de seleção técnica de M04**: médias, extremos anuais, oito critérios do Trend
+Template e força relativa experimental. Organiza a preparação de M02 e preserva
+os baselines anteriores do MTF e do Global Investment Radar.
+
+O novo perfil é um rascunho de pesquisa. O programa explica a seleção em uma
+data, sem executar backtests ou ordens. Entradas VCP, saídas e gestão de carteira
+são os próximos componentes para chegar a uma estratégia testável.
 
 ## Executar os testes
 
@@ -65,6 +70,24 @@ Para dados de mercado, documente a evidência das revisões de composição
 histórica, eventos, ajustes e disponibilidade temporal. O verificador confere
 essas declarações, mas não valida sozinho seu conteúdo econômico.
 
+## Executar a seleção técnica sintética
+
+```bash
+python examples/synthetic/generate_screen.py outputs/synthetic_screen
+python -m mtf2 screen-universe outputs/synthetic_screen/panel.csv \
+  --as-of 2024-02-23 \
+  --calendar outputs/synthetic_screen/sessions.csv \
+  --universe outputs/synthetic_screen/universe.json \
+  --profile configs/minervini_2013_research_draft.json \
+  --output outputs/synthetic_screen/screen.json
+```
+
+O exemplo inventado seleciona `LEADER` tecnicamente e rejeita `FLAT` e
+`DECLINE`. Cada ação tem oito critérios e valores calculados. O ranking usa
+percentis de retorno no universo informado e **não é o rating do IBD**.
+Os hashes dos insumos e o perfil acompanham a saída. O resultado de seleção
+não é um sinal de compra. Veja [contrato, fórmulas e limitações](docs/technical_screen.md).
+
 ## Auditar o pacote GIR arquivado
 
 ```bash
@@ -95,6 +118,7 @@ Os dados e relatórios detalhados dessa execução permanecem no acervo privado.
 - [Inventário de fontes](docs/source_inventory.md)
 - [Preparação da reprodução](docs/baseline_reproduction.md)
 - [Auditoria de arquivos GIR](docs/archive_audit.md)
+- [Núcleo de seleção técnica e sequência até backtesting](docs/technical_screen.md)
 - [Registro de referências](registry/baselines.json)
 
 Os documentos públicos são resumos operacionais. Os materiais privados

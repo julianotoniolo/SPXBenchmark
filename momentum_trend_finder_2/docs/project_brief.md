@@ -15,11 +15,15 @@ inclusive quando controles simples superarem a estratégia pesquisada.
 
 ## Entrega atual
 
-Verificador de snapshots OHLCV e de pacotes GIR sem rede, exemplos sintéticos,
-testes de corrupção de dados, inventário de fontes e registro de referências
-para reprodução. A auditoria de entrada foi aplicada ao pacote GIR arquivado,
-com resultados detalhados preservados no acervo privado e pendências explícitas.
-O benchmark legado da raiz permanece uma referência separada.
+Verificadores de snapshots OHLCV e pacotes GIR, mais o primeiro núcleo de seleção
+técnica do novo algoritmo: médias, extremos anuais, Trend Template e força
+relativa experimental. A seleção explica resultados individuais em uma data;
+foi verificada somente com exemplos sintéticos e cálculos independentes.
+O perfil novo é um rascunho explícito, separado dos baselines anteriores.
+
+A auditoria de entrada foi aplicada ao pacote GIR arquivado, com resultados
+detalhados preservados no acervo privado e pendências explícitas. O benchmark
+legado da raiz permanece uma referência separada.
 
 ## Diretrizes preservadas
 
@@ -43,3 +47,7 @@ Uma futura aplicação como agente depende do amadurecimento dessa base.
 Recuperar fontes e configurações originais, conferir a qualidade dos dados,
 reconciliar divergências documentais e identificar a referência exata a repetir.
 Essa preparação não está concluída apenas porque o verificador foi implementado.
+O desenvolvimento do núcleo pode avançar enquanto essa preparação ocorre.
+Entradas VCP e gestão de risco devem completar a especificação antes de congelar
+o experimento e passar à reprodução e ao backtesting. Detalhes em
+[núcleo técnico](technical_screen.md).

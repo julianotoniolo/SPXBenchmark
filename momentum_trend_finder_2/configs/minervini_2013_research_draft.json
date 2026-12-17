@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "methodology_status": "draft",
+  "reference": "Mark Minervini (2013), Trend Template, printed page 79",
+  "parameters": {
+    "profile_id": "minervini_2013_rs_proxy_research_v1",
+    "ma_short": 50,
+    "ma_middle": 150,
+    "ma_long": 200,
+    "ma_rise_lag": 21,
+    "year_sessions": 252,
+    "min_above_low": 0.30,
+    "max_below_high": 0.25,
+    "rs_lookback": 252,
+    "rs_min_percentile": 70.0
+  },
+  "notes": [
+    "This is a new research profile, not a reconstruction or replacement of MTF 1.0 or GIR baselines.",
+    "RS uses one-period return percentiles within the explicitly supplied universe; it is not IBD Relative Strength Rating.",
+    "252 sessions and a 21-session endpoint comparison are engineering conventions requiring review before market backtests.",
+    "All eight conditions must be known and pass; fundamentals and entry/exit rules are separate modules."
+  ]
+}

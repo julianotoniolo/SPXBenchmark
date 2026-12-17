@@ -8,11 +8,18 @@ são marcos diferentes. Não são atribuídos percentuais de conclusão.
 | M01 - Data Quality and Source Verification | Auditor offline aplicado ao pacote GIR; integridade e cobertura inspecionadas | Conciliar lacunas, calendário independente, eventos, ajustes e metadados dos benchmarks |
 | M02 - Baseline Reproduction | Referências registradas; pacote GIR localizado | Recuperar código/dados originais MTF e verificar condições de reprodução |
 | M03 - Market Regime | Experimentos anteriores preservados | Demonstrar benefício consistente dos filtros e da exposição |
-| M04 - Stock Selection and Relative Strength | Template e proxy RS no GIR; auditoria dos livros existente | Fixar a edição de referência e validar seção transversal e fundamentos históricos |
+| M04 - Stock Selection and Relative Strength | Núcleo novo executável com oito critérios, RS experimental e testes sintéticos; perfil de pesquisa de 2013 separado dos baselines | Revisar convenções, universo do RS e fundamentos históricos antes dos backtests |
 | M05 - VCP and Entry Optimization | Compressão e revisão visual anteriores | Validar contração final, pivô, invalidação e cronologia do volume |
 | M06 - Exit and Portfolio Management | Alternativas de saídas e risco já pesquisadas | Demonstrar benefício incremental com risco comparável |
 | M07 - Performance Lab | Experimentos anteriores e utilitário SPXBenchmark identificados | Reconciliar referências e convenções dos benchmarks |
 | M08 - Machine Learning | Ridge e Gradient Boosting já experimentados | Preservar resultados; eficácia preditiva ainda não demonstrada |
 
 Nenhum módulo recebe certificação financeira integral nesta entrega.
-Não houve novo backtest, replay, treinamento ou alteração de parâmetros.
+Não houve novo backtest, replay ou treinamento. Os parâmetros dos baselines
+anteriores foram preservados. O novo perfil técnico de pesquisa está em
+rascunho e não significa aprovação de alteração metodológica.
+
+Prioridade de programação: completar M05 (VCP, pivô e volume) e M06 (saídas,
+risco e posições), depois congelar a especificação e passar ao backtesting
+com dados e referência verificados. A programação de M04 já pode ser revisada
+em [núcleo técnico](technical_screen.md).

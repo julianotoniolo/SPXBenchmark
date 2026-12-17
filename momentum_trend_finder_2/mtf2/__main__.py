@@ -1,4 +1,4 @@
-"""Command-line entry point. Only offline audits are available."""
+"""Offline audits and causal research screening; no backtests or financial orders."""
 
 import argparse
 import csv
@@ -9,6 +9,7 @@ import zipfile
 
 from .audit import audit_prices
 from .archive import audit_gir_archive
+from .screen import screen_files
 
 
 def main(argv=None):
@@ -25,10 +26,21 @@ def main(argv=None):
     archive.add_argument("archive", type=Path)
     archive.add_argument("--expected-sha256")
     archive.add_argument("--output", type=Path)
+    screen = commands.add_parser("screen-universe", help="Explain a draft technical screen at one session close")
+    screen.add_argument("prices", type=Path)
+    screen.add_argument("--as-of", type=date.fromisoformat, required=True)
+    screen.add_argument("--calendar", type=Path, required=True)
+    screen.add_argument("--universe", type=Path, required=True)
+    screen.add_argument("--profile", type=Path, required=True)
+    screen.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     if args.output:
-        sources = ([args.prices, args.metadata, args.calendar]
-                   if args.command == "audit-prices" else [args.archive])
+        if args.command == "audit-prices":
+            sources = [args.prices, args.metadata, args.calendar]
+        elif args.command == "screen-universe":
+            sources = [args.prices, args.calendar, args.universe, args.profile]
+        else:
+            sources = [args.archive]
         if any(p is not None and
                (args.output.resolve() == p.resolve()
                 or (args.output.exists() and p.exists() and args.output.samefile(p)))
@@ -38,8 +50,12 @@ def main(argv=None):
         if args.command == "audit-prices":
             report = audit_prices(args.prices, start=args.start, as_of=args.as_of,
                                   metadata_path=args.metadata, calendar_path=args.calendar)
-        else:
+        elif args.command == "audit-gir-archive":
             report = audit_gir_archive(args.archive, expected_sha256=args.expected_sha256)
+        else:
+            report = screen_files(args.prices, calendar_path=args.calendar,
+                                  universe_path=args.universe, profile_path=args.profile,
+                                  as_of=args.as_of)
         rendered = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
