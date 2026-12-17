@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-17",
+  "strategy_replays_enabled": false,
+  "baselines": [
+    {
+      "id": "mtf_1_original_sprints",
+      "role": "academic_baseline",
+      "code_status": "original_notebooks_not_recovered",
+      "data_status": "original_snapshots_not_identified",
+      "expected_outputs_status": "documented_values_require_reconciliation",
+      "reproduction_status": "blocked",
+      "execution_enabled": false
+    },
+    {
+      "id": "gir_entry01_entry02",
+      "role": "separate_research_baseline",
+      "code_status": "private_archive_located",
+      "data_status": "snapshots_available_economic_review_incomplete",
+      "expected_outputs_status": "archived_results_available",
+      "reproduction_status": "not_attempted_in_this_delivery",
+      "execution_enabled": false
+    },
+    {
+      "id": "spxbenchmark_legacy",
+      "role": "benchmark_reference_not_mtf_portfolio_baseline",
+      "repository": "https://github.com/julianotoniolo/SPXBenchmark",
+      "commit": "3819a10829e39e3e3409057e13fe19f4d3591781",
+      "path": "spxbenchmark.py",
+      "blob_sha": "9f6a3ed7d5f4654c234cc632ddf03c4e127ecff9",
+      "data_status": "live_downloads_no_frozen_snapshot",
+      "reproduction_status": "not_executed",
+      "execution_enabled": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic-ohlcv-example-v1",
+  "source": "Invented values for software verification; no market collection",
+  "data_kind": "synthetic",
+  "symbol": "DEMO",
+  "currency": "USD",
+  "venue": "SYNTHETIC",
+  "calendar_source": "Explicit synthetic session list; not an exchange calendar",
+  "price_basis": "raw",
+  "volume_basis": "raw",
+  "ohlc_same_basis": true,
+  "collected_at": "2024-01-05T00:00:00+00:00",
+  "csv_sha256": "2de8d4c08f2729f89cd6632090bf735f3aa7fd3132f54a2dff40be5fea9d5986",
+  "calendar_sha256": "d7cece70d03e72222efe5199ac97ac96a68673d372a6f4f1cb07321a7c633e6d",
+  "reviews": {
+    "historical_universe": {
+      "status": "not_applicable",
+      "evidence": "Synthetic fixture; no securities or corporate events"
+    },
+    "corporate_actions": {
+      "status": "not_applicable",
+      "evidence": "Synthetic fixture; no securities or corporate events"
+    },
+    "adjustments": {
+      "status": "not_applicable",
+      "evidence": "Synthetic fixture; no securities or corporate events"
+    },
+    "availability": {
+      "status": "not_applicable",
+      "evidence": "Synthetic fixture; no securities or corporate events"
+    }
+  }
+}
