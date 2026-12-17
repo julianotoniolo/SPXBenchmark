@@ -10,6 +10,7 @@ import zipfile
 from .audit import audit_prices
 from .archive import audit_gir_archive
 from .screen import screen_files
+from .vcp import scan_setup_files
 
 
 def main(argv=None):
@@ -33,12 +34,22 @@ def main(argv=None):
     screen.add_argument("--universe", type=Path, required=True)
     screen.add_argument("--profile", type=Path, required=True)
     screen.add_argument("--output", type=Path)
+    setups = commands.add_parser("scan-setups", help="Combine trend and experimental VCP at the close")
+    setups.add_argument("prices", type=Path)
+    setups.add_argument("--as-of", type=date.fromisoformat, required=True)
+    setups.add_argument("--calendar", type=Path, required=True)
+    setups.add_argument("--universe", type=Path, required=True)
+    setups.add_argument("--profile", type=Path, required=True)
+    setups.add_argument("--vcp-profile", type=Path, required=True)
+    setups.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     if args.output:
         if args.command == "audit-prices":
             sources = [args.prices, args.metadata, args.calendar]
-        elif args.command == "screen-universe":
+        elif args.command in ("screen-universe", "scan-setups"):
             sources = [args.prices, args.calendar, args.universe, args.profile]
+            if args.command == "scan-setups":
+                sources.append(args.vcp_profile)
         else:
             sources = [args.archive]
         if any(p is not None and
@@ -52,10 +63,14 @@ def main(argv=None):
                                   metadata_path=args.metadata, calendar_path=args.calendar)
         elif args.command == "audit-gir-archive":
             report = audit_gir_archive(args.archive, expected_sha256=args.expected_sha256)
-        else:
+        elif args.command == "screen-universe":
             report = screen_files(args.prices, calendar_path=args.calendar,
                                   universe_path=args.universe, profile_path=args.profile,
                                   as_of=args.as_of)
+        else:
+            report = scan_setup_files(args.prices, calendar_path=args.calendar,
+                                      universe_path=args.universe, profile_path=args.profile,
+                                      vcp_profile_path=args.vcp_profile, as_of=args.as_of)
         rendered = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

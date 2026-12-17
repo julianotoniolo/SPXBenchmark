@@ -9,7 +9,7 @@ são marcos diferentes. Não são atribuídos percentuais de conclusão.
 | M02 - Baseline Reproduction | Referências registradas; pacote GIR localizado | Recuperar código/dados originais MTF e verificar condições de reprodução |
 | M03 - Market Regime | Experimentos anteriores preservados | Demonstrar benefício consistente dos filtros e da exposição |
 | M04 - Stock Selection and Relative Strength | Núcleo novo executável com oito critérios, RS experimental e testes sintéticos; perfil de pesquisa de 2013 separado dos baselines | Revisar convenções, universo do RS e fundamentos históricos antes dos backtests |
-| M05 - VCP and Entry Optimization | Compressão e revisão visual anteriores | Validar contração final, pivô, invalidação e cronologia do volume |
+| M05 - VCP and Entry Optimization | Detector experimental de contrações integrado a M04, pivô congelado em t-1 e confirmação de volume em t; testes sintéticos | Validar parâmetros e classificação com gráficos rotulados de forma independente |
 | M06 - Exit and Portfolio Management | Alternativas de saídas e risco já pesquisadas | Demonstrar benefício incremental com risco comparável |
 | M07 - Performance Lab | Experimentos anteriores e utilitário SPXBenchmark identificados | Reconciliar referências e convenções dos benchmarks |
 | M08 - Machine Learning | Ridge e Gradient Boosting já experimentados | Preservar resultados; eficácia preditiva ainda não demonstrada |
@@ -19,7 +19,7 @@ Não houve novo backtest, replay ou treinamento. Os parâmetros dos baselines
 anteriores foram preservados. O novo perfil técnico de pesquisa está em
 rascunho e não significa aprovação de alteração metodológica.
 
-Prioridade de programação: completar M05 (VCP, pivô e volume) e M06 (saídas,
-risco e posições), depois congelar a especificação e passar ao backtesting
+Prioridade de programação: M06 (saídas, risco e posições), revisar o detector
+experimental M05, depois congelar a especificação e passar ao backtesting
 com dados e referência verificados. A programação de M04 já pode ser revisada
-em [núcleo técnico](technical_screen.md).
+em [núcleo técnico](technical_screen.md), e a de M05 em [VCP e entradas](vcp_entries.md).

@@ -98,8 +98,8 @@ insumo também saem com código 2 e mensagem de erro, sem relatório de seleçã
 ## Sequência até o backtesting
 
 1. Conferir este núcleo com cálculos independentes e testes de cronologia.
-2. Implementar entradas VCP/pivô/volume e saídas/risco em módulos próprios,
-   com regras explícitas e exemplos verificáveis.
+2. Revisar o módulo [VCP/pivô/volume](vcp_entries.md) já integrado e completar
+   saídas/risco, com regras explícitas e exemplos verificáveis.
 3. Revisar e congelar a especificação do experimento, identificar baseline,
    resolver a qualidade dos dados e as convenções de execução/custos.
 4. Executar reprodução de referência e backtest comparável com SPY e QQQ,
@@ -107,6 +107,6 @@ insumo também saem com código 2 e mensagem de erro, sem relatório de seleçã
 
 Os testes atuais verificam o programa com dados sintéticos. Não aprovam o
 perfil como método de investimento nem demonstram desempenho econômico.
-Fundamentos, regime, VCP, gatilhos, saídas, tamanho de posição e simulação
-ainda são dependências para uma estratégia completa. A autorização para
+Fundamentos, regime, revisão do detector VCP e gatilhos, saídas, tamanho de
+posição e simulação ainda são dependências para uma estratégia completa. A autorização para
 programar este núcleo não substitui a revisão das mudanças metodológicas.

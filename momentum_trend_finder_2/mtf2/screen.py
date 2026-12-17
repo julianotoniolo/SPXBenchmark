@@ -251,8 +251,8 @@ def screen_universe(histories, *, sessions, as_of, universe, profile):
                             "A technical match is a screening result; no order or backtest is performed"]}
 
 
-def screen_files(prices_path, *, calendar_path, universe_path, profile_path, as_of):
-    """Load immutable, identified panel data and include all four input fingerprints."""
+def load_screen_inputs(prices_path, *, calendar_path, universe_path, profile_path, as_of):
+    """Load the identified panel without changing its data or investment rules."""
     paths = {"prices": Path(prices_path), "calendar": Path(calendar_path),
              "universe": Path(universe_path), "profile": Path(profile_path)}
     raw = {key: path.read_bytes() for key, path in paths.items()}
@@ -289,7 +289,16 @@ def screen_files(prices_path, *, calendar_path, universe_path, profile_path, as_
             raise ValueError(f"Mixed security identity for {symbol}; do not graft reused ticker histories")
         values = [_finite(row[key], positive=key != "volume") for key in ("open", "high", "low", "close", "volume")]
         histories[symbol].append(Bar(day, *values))
+    inputs = {key: {"filename": paths[key].name, "sha256": hashlib.sha256(value).hexdigest()}
+              for key, value in raw.items()}
+    return histories, sessions, universe, profile, inputs
+
+
+def screen_files(prices_path, *, calendar_path, universe_path, profile_path, as_of):
+    """Load immutable, identified panel data and include all four input fingerprints."""
+    histories, sessions, universe, profile, inputs = load_screen_inputs(
+        prices_path, calendar_path=calendar_path, universe_path=universe_path,
+        profile_path=profile_path, as_of=as_of)
     report = screen_universe(histories, sessions=sessions, as_of=as_of, universe=universe, profile=profile)
-    report["inputs"] = {key: {"filename": paths[key].name, "sha256": hashlib.sha256(value).hexdigest()}
-                        for key, value in raw.items()}
+    report["inputs"] = inputs
     return report

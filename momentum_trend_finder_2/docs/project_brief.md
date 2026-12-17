@@ -19,7 +19,13 @@ Verificadores de snapshots OHLCV e pacotes GIR, mais o primeiro núcleo de sele�
 técnica do novo algoritmo: médias, extremos anuais, Trend Template e força
 relativa experimental. A seleção explica resultados individuais em uma data;
 foi verificada somente com exemplos sintéticos e cálculos independentes.
-O perfil novo é um rascunho explícito, separado dos baselines anteriores.
+Os perfis novos são rascunhos explícitos, separados dos baselines anteriores.
+
+M05 foi integrado: extremos confirmados com atraso conhecido, contrações
+sucessivas, pivô congelado na sessão anterior, secagem e expansão de volume.
+O resultado é uma candidatura observada ao fechamento para revisão da próxima
+sessão. Não há execução intradiária presumida. O detector requer validação
+independente com gráficos reais; testes sintéticos verificam a implementação.
 
 A auditoria de entrada foi aplicada ao pacote GIR arquivado, com resultados
 detalhados preservados no acervo privado e pendências explícitas. O benchmark
@@ -48,6 +54,7 @@ Recuperar fontes e configurações originais, conferir a qualidade dos dados,
 reconciliar divergências documentais e identificar a referência exata a repetir.
 Essa preparação não está concluída apenas porque o verificador foi implementado.
 O desenvolvimento do núcleo pode avançar enquanto essa preparação ocorre.
-Entradas VCP e gestão de risco devem completar a especificação antes de congelar
-o experimento e passar à reprodução e ao backtesting. Detalhes em
-[núcleo técnico](technical_screen.md).
+A programação seguinte é M06: saídas, risco, posições e contabilização. A revisão
+das entradas experimentais também precisa ocorrer antes de congelar o
+experimento e passar à reprodução e ao backtesting. Detalhes em
+[núcleo técnico](technical_screen.md) e [VCP e entradas](vcp_entries.md).

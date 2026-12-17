@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "methodology_status": "draft",
+  "reference": "Minervini (2013), printed pages 198-203; (2017), VCP and Volume at the Pivot",
+  "parameters": {
+    "profile_id": "vcp_confirmed_swings_research_v1",
+    "lookback_sessions": 100,
+    "pivot_radius": 2,
+    "min_contractions": 2,
+    "max_contractions": 6,
+    "max_depth_ratio": 0.8,
+    "max_final_depth": 0.08,
+    "max_low_age": 15,
+    "dryup_sessions": 3,
+    "volume_baseline_sessions": 50,
+    "max_dryup_ratio": 0.7,
+    "breakout_volume_ratio": 1.35,
+    "max_breakout_extension": 0.05
+  },
+  "notes": [
+    "Illustrative engineering parameters, not calibrated on market data and not an approved trading methodology.",
+    "Two to six contractions are described by the author; local-pivot radius and all numerical acceptance tolerances require independent review.",
+    "The 1.35 volume multiplier preserves a recognizable earlier experimental setting; it is not a permanent benchmark-protocol rule.",
+    "A setup is frozen at t-1 close and the observed breakout is evaluated at t close. No intraday fill or next-session price is assumed."
+  ]
+}
