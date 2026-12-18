@@ -112,5 +112,6 @@ gráficos reais e avaliação de falsos positivos/negativos. Extremos estritos
 podem perder padrões válidos com platôs; raio, janelas e tolerâncias influenciam
 a detecção. O estágio de tendência é conferido na avaliação atual; não há prova
 automática de sua manutenção durante toda a base. Fundamentos, regime, risco,
-saídas e contabilização permanecem módulos separados. Próxima programação:
-M06, antes da especificação final e do backtesting com dados verificados.
+saídas e contabilização permanecem módulos separados. O primeiro núcleo M06
+está em [risco e saídas](risk_exits.md). A próxima programação é a integração
+do motor de carteira, antes do backtesting com dados e especificação verificados.

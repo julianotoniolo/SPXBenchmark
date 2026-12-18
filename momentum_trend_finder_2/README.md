@@ -8,13 +8,14 @@ retorno e risco com SPY e QQQ. SPMO e FFTY são controles complementares.
 Superioridade financeira é uma hipótese a testar.
 
 Esta entrega contém a auditoria offline de M01 e os **núcleos executáveis de
-M04 e M05**: Trend Template, força relativa experimental, contrações de preço,
-pivô e confirmação de volume. Organiza a preparação de M02 e preserva os
+M04, M05 e M06**: Trend Template, força relativa experimental, contrações,
+pivô/volume, dimensionamento de posições e primitivas de saídas. Organiza M02 e preserva os
 baselines anteriores do MTF e do Global Investment Radar.
 
-Os perfis novos são rascunhos de pesquisa. O programa explica a seleção e as
-candidaturas após o fechamento, sem executar backtests ou ordens. Saídas,
-risco e gestão de carteira são os próximos componentes da estratégia testável.
+Os perfis novos são rascunhos de pesquisa. O programa explica candidaturas,
+reserva risco e caixa hipotéticos e verifica saídas com cronologia explícita.
+Não executa backtests de mercado ou ordens. A próxima programação é a integração
+do motor de carteira, começando por cenários sintéticos.
 
 ## Executar os testes
 
@@ -107,6 +108,20 @@ sessão anterior. `LEADER` fica como candidatura para revisão da próxima sess�
 nenhuma execução é presumida. A detecção geométrica ainda requer validação
 independente com gráficos reais. Veja [regras, cronologia e limites de M05](docs/vcp_entries.md).
 
+## Dimensionamento, custos e saídas
+
+O comando `plan-entries` recebe a saída M04/M05, um snapshot de carteira, prioridade
+conhecida no fechamento e aberturas da próxima sessão. Calcula quantidades
+inteiras com stop estrutural, custos, caixa, peso, exposição, risco agregado
+e limite de posições. Cada candidatura reserva orçamento antes da próxima.
+Não altera a conta ou presume que a compra aconteceu.
+
+As primitivas de saída tratam gaps, stop/alvo na mesma barra, trailing para a
+sessão seguinte e alocação de custos em vendas parciais. Os valores monetários
+usam `Decimal`. São hipóteses de pesquisa, sem garantia de preenchimento ou
+perda máxima. A demonstração integrada e o contrato dos insumos estão em
+[M06: risco, posições e saídas](docs/risk_exits.md).
+
 ## Auditar o pacote GIR arquivado
 
 ```bash
@@ -139,6 +154,8 @@ Os dados e relatórios detalhados dessa execução permanecem no acervo privado.
 - [Auditoria de arquivos GIR](docs/archive_audit.md)
 - [Núcleo de seleção técnica e sequência até backtesting](docs/technical_screen.md)
 - [VCP, pivô e observação de entradas](docs/vcp_entries.md)
+- [Risco, posições e saídas](docs/risk_exits.md)
+- [Preparação para o motor de carteira e backtesting](docs/backtest_readiness.md)
 - [Registro de referências](registry/baselines.json)
 
 Os documentos públicos são resumos operacionais. Os materiais privados

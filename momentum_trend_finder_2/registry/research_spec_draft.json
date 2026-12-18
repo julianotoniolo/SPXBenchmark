@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "spec_id": "mtf2_core_0.4_draft",
+  "updated_on": "2026-12-18",
+  "methodology_status": "draft",
+  "market_backtests_enabled": false,
+  "original_baselines_unchanged": true,
+  "profiles": [
+    {
+      "path": "configs/minervini_2013_research_draft.json",
+      "sha256": "96fd944f59220b4b8c8aa009ce1ea9171cc6dd3d75546fda4c63004b5594feee"
+    },
+    {
+      "path": "configs/vcp_geometry_research_draft.json",
+      "sha256": "36c4bb8759a8976c2f48bd5ebe7d25c9a19ac561554f4645f20d27605449889e"
+    },
+    {
+      "path": "configs/risk_execution_research_draft.json",
+      "sha256": "06b1c6cef3ed0a3940587b58cfa61babbf89c23bb612650469efeda6106226aa"
+    }
+  ],
+  "timing": {
+    "formation": "through t-1 close",
+    "screen_and_trigger": "t close",
+    "entry_assumption": "next session opening, subject to gap and capacity checks",
+    "risk_reference": "frozen t close equity and marks",
+    "stop_updates": "next session only",
+    "stop_and_target_conflict": "unresolved without intraday chronology"
+  },
+  "implemented": [
+    "M04 technical screen and RS proxy",
+    "M05 geometric candidate and volume chronology",
+    "M06 draft cash/risk reservations and single-bar exit/accounting primitives"
+  ],
+  "pending": [
+    "chronological portfolio driver",
+    "methodology review and independent VCP labels",
+    "market regime and exposure feedback specification",
+    "economic data, nominal prices and corporate actions",
+    "original baseline and complete validation protocol recovery",
+    "comparable benchmark conventions and temporal validation"
+  ],
+  "strategy_evaluation_performed": false
+}

@@ -1,6 +1,6 @@
 # Project Brief - MTF 2.0
 
-Data: 17/12/2026. Rascunho operacional para a organização do desenvolvimento;
+Data: 18/12/2026. Rascunho operacional para a organização do desenvolvimento;
 não substitui o Project Brief anterior nem representa aprovação de método novo.
 
 ## Problema e objetivo
@@ -26,6 +26,12 @@ sucessivas, pivô congelado na sessão anterior, secagem e expansão de volume.
 O resultado é uma candidatura observada ao fechamento para revisão da próxima
 sessão. Não há execução intradiária presumida. O detector requer validação
 independente com gráficos reais; testes sintéticos verificam a implementação.
+
+M06 acrescenta dimensionamento por stop estrutural e custos, reservas sequenciais
+de caixa/risco, limites de posição/emissor e primitivas de saídas. Gaps não são
+preenchidos artificialmente no stop, conflitos stop/alvo ficam sem resultado
+inventado e trailing calculado ao fechamento só pode atuar na sessão seguinte.
+O núcleo foi verificado com cenários inventados, sem executar uma carteira de mercado.
 
 A auditoria de entrada foi aplicada ao pacote GIR arquivado, com resultados
 detalhados preservados no acervo privado e pendências explícitas. O benchmark
@@ -54,7 +60,8 @@ Recuperar fontes e configurações originais, conferir a qualidade dos dados,
 reconciliar divergências documentais e identificar a referência exata a repetir.
 Essa preparação não está concluída apenas porque o verificador foi implementado.
 O desenvolvimento do núcleo pode avançar enquanto essa preparação ocorre.
-A programação seguinte é M06: saídas, risco, posições e contabilização. A revisão
-das entradas experimentais também precisa ocorrer antes de congelar o
-experimento e passar à reprodução e ao backtesting. Detalhes em
-[núcleo técnico](technical_screen.md) e [VCP e entradas](vcp_entries.md).
+A programação seguinte é integrar o motor cronológico da carteira com testes
+sintéticos. A revisão dos perfis e a verificação dos dados/referência continuam
+anteriores à reprodução e ao backtesting. Detalhes em [núcleo técnico](technical_screen.md),
+[VCP e entradas](vcp_entries.md), [risco e saídas](risk_exits.md) e
+[preparação do backtesting](backtest_readiness.md).

@@ -11,6 +11,8 @@ from .audit import audit_prices
 from .archive import audit_gir_archive
 from .screen import screen_files
 from .vcp import scan_setup_files
+from .plans import plan_entry_files
+from .risk import json_default
 
 
 def main(argv=None):
@@ -42,6 +44,13 @@ def main(argv=None):
     setups.add_argument("--profile", type=Path, required=True)
     setups.add_argument("--vcp-profile", type=Path, required=True)
     setups.add_argument("--output", type=Path)
+    plans = commands.add_parser("plan-entries", help="Reserve hypothetical next-opening cash and risk; send no orders")
+    plans.add_argument("setups", type=Path)
+    plans.add_argument("--portfolio", type=Path, required=True)
+    plans.add_argument("--openings", type=Path, required=True)
+    plans.add_argument("--calendar", type=Path, required=True)
+    plans.add_argument("--risk-profile", type=Path, required=True)
+    plans.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     if args.output:
         if args.command == "audit-prices":
@@ -50,6 +59,8 @@ def main(argv=None):
             sources = [args.prices, args.calendar, args.universe, args.profile]
             if args.command == "scan-setups":
                 sources.append(args.vcp_profile)
+        elif args.command == "plan-entries":
+            sources = [args.setups, args.portfolio, args.openings, args.calendar, args.risk_profile]
         else:
             sources = [args.archive]
         if any(p is not None and
@@ -67,11 +78,15 @@ def main(argv=None):
             report = screen_files(args.prices, calendar_path=args.calendar,
                                   universe_path=args.universe, profile_path=args.profile,
                                   as_of=args.as_of)
-        else:
+        elif args.command == "scan-setups":
             report = scan_setup_files(args.prices, calendar_path=args.calendar,
                                       universe_path=args.universe, profile_path=args.profile,
                                       vcp_profile_path=args.vcp_profile, as_of=args.as_of)
-        rendered = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        else:
+            report = plan_entry_files(args.setups, portfolio_path=args.portfolio,
+                                      openings_path=args.openings, calendar_path=args.calendar,
+                                      risk_profile_path=args.risk_profile)
+        rendered = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False, default=json_default) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(rendered, encoding="utf-8")

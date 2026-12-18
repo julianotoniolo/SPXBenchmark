@@ -98,8 +98,8 @@ insumo também saem com código 2 e mensagem de erro, sem relatório de seleçã
 ## Sequência até o backtesting
 
 1. Conferir este núcleo com cálculos independentes e testes de cronologia.
-2. Revisar o módulo [VCP/pivô/volume](vcp_entries.md) já integrado e completar
-   saídas/risco, com regras explícitas e exemplos verificáveis.
+2. Revisar [VCP/pivô/volume](vcp_entries.md) e [saídas/risco](risk_exits.md),
+   já programados, e integrar o motor de carteira com exemplos verificáveis.
 3. Revisar e congelar a especificação do experimento, identificar baseline,
    resolver a qualidade dos dados e as convenções de execução/custos.
 4. Executar reprodução de referência e backtest comparável com SPY e QQQ,
