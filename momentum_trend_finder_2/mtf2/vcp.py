@@ -203,22 +203,11 @@ def analyze_vcp(bars, *, sessions, as_of, profile):
     return report
 
 
-def scan_setup_files(prices_path, *, calendar_path, universe_path, profile_path, vcp_profile_path, as_of):
-    """Combine M04 and M05 at t close, without producing a simulated fill."""
-    histories, sessions, universe, trend_profile, inputs = load_screen_inputs(
-        prices_path, calendar_path=calendar_path, universe_path=universe_path,
-        profile_path=profile_path, as_of=as_of)
-    raw = Path(vcp_profile_path).read_bytes()
-    config = json.loads(raw)
-    if (not isinstance(config, dict) or type(config.get("schema_version")) is not int
-            or config["schema_version"] != 1 or config.get("methodology_status") != "draft"):
-        raise ValueError("VCP profile must declare schema_version 1 and methodology_status draft")
-    parameters = config.get("parameters")
-    if not isinstance(parameters, dict) or set(parameters) != set(VcpProfile.__dataclass_fields__):
-        raise ValueError("Declare exactly the VcpProfile parameters")
-    profile = VcpProfile(**parameters)
+def scan_universe_setups(histories, *, sessions, as_of, universe, trend_profile, profile):
+    """Shared in-memory M04/M05 implementation; compute no fills or portfolio."""
+    if not isinstance(profile, VcpProfile):
+        raise ValueError("An explicit VcpProfile is required")
     trend = screen_universe(histories, sessions=sessions, as_of=as_of, universe=universe, profile=trend_profile)
-    inputs["vcp_profile"] = {"filename": Path(vcp_profile_path).name, "sha256": hashlib.sha256(raw).hexdigest()}
     results = []
     for selection in trend["results"]:
         pattern = analyze_vcp(histories[selection["symbol"]], sessions=sessions, as_of=as_of, profile=profile)
@@ -230,7 +219,7 @@ def scan_setup_files(prices_path, *, calendar_path, universe_path, profile_path,
     return {"schema_version": 1, "report_kind": "experimental_trend_and_vcp_screen",
             "status": "INCOMPLETE" if trend["status"] != "PASS" or any(r["vcp"]["status"] != "PASS" for r in results) else "PASS",
             "as_of": as_of.isoformat(), "methodology_status": "draft_not_approved_for_backtesting",
-            "inputs": inputs, "trend_screen": trend, "vcp_profile": asdict(profile),
+            "inputs": {}, "trend_screen": trend, "vcp_profile": asdict(profile),
             "entry_candidates": [r["symbol"] for r in results if r["entry_candidate"] is True],
             "results": results, "buy_signals_generated": False, "strategy_evaluation_performed": False,
             "execution_assumed": False,
@@ -239,3 +228,23 @@ def scan_setup_files(prices_path, *, calendar_path, universe_path, profile_path,
                             "Today's final volume cannot justify an earlier same-day entry",
                             "No fundamentals, market regime, exits, sizing, fills or portfolio simulation",
                             "Profiles remain proposals; no dataset or benchmark is economically certified"]}
+
+
+def scan_setup_files(prices_path, *, calendar_path, universe_path, profile_path, vcp_profile_path, as_of):
+    """Combine M04 and M05 at t close, with frozen file fingerprints."""
+    histories, sessions, universe, trend_profile, inputs = load_screen_inputs(
+        prices_path, calendar_path=calendar_path, universe_path=universe_path,
+        profile_path=profile_path, as_of=as_of)
+    raw = Path(vcp_profile_path).read_bytes()
+    config = json.loads(raw)
+    if (not isinstance(config, dict) or type(config.get("schema_version")) is not int
+            or config["schema_version"] != 1 or config.get("methodology_status") != "draft"):
+        raise ValueError("VCP profile must declare schema_version 1 and methodology_status draft")
+    parameters = config.get("parameters")
+    if not isinstance(parameters, dict) or set(parameters) != set(VcpProfile.__dataclass_fields__):
+        raise ValueError("Declare exactly the VcpProfile parameters")
+    report = scan_universe_setups(histories, sessions=sessions, as_of=as_of, universe=universe,
+                                  trend_profile=trend_profile, profile=VcpProfile(**parameters))
+    inputs["vcp_profile"] = {"filename": Path(vcp_profile_path).name, "sha256": hashlib.sha256(raw).hexdigest()}
+    report["inputs"] = inputs
+    return report

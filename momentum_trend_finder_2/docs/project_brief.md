@@ -33,6 +33,12 @@ preenchidos artificialmente no stop, conflitos stop/alvo ficam sem resultado
 inventado e trailing calculado ao fechamento só pode atuar na sessão seguinte.
 O núcleo foi verificado com cenários inventados, sem executar uma carteira de mercado.
 
+Na versão 0.5.0, o motor cronológico conecta esses componentes e registra sinais,
+planos, entradas, saídas, caixa e posições por sessão em dados inventados.
+O usuário adotou cinco objetivos: primeiro diagnóstico, controles simples,
+origem do resultado, estabilidade e acompanhamento prospectivo congelado.
+Esse roteiro organiza o trabalho sem substituir os oito módulos originais.
+
 A auditoria de entrada foi aplicada ao pacote GIR arquivado, com resultados
 detalhados preservados no acervo privado e pendências explícitas. O benchmark
 legado da raiz permanece uma referência separada.
@@ -60,8 +66,10 @@ Recuperar fontes e configurações originais, conferir a qualidade dos dados,
 reconciliar divergências documentais e identificar a referência exata a repetir.
 Essa preparação não está concluída apenas porque o verificador foi implementado.
 O desenvolvimento do núcleo pode avançar enquanto essa preparação ocorre.
-A programação seguinte é integrar o motor cronológico da carteira com testes
-sintéticos. A revisão dos perfis e a verificação dos dados/referência continuam
+A integração cronológica foi verificada com cenários sintéticos. O próximo
+trabalho é fechar dados, escopo e regras do primeiro ensaio do objetivo 1.
+A revisão dos perfis e a verificação dos dados/referência continuam
 anteriores à reprodução e ao backtesting. Detalhes em [núcleo técnico](technical_screen.md),
 [VCP e entradas](vcp_entries.md), [risco e saídas](risk_exits.md) e
 [preparação do backtesting](backtest_readiness.md).
+O foco completo está nos [cinco objetivos](research_objectives.md).

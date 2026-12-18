@@ -6,9 +6,10 @@ SPXBenchmark existente na raiz e mantenha as mudanças restritas à tarefa.
 - Antes de modificar métodos, leia docs/project_brief.md e docs/module_status.md.
 - O protocolo de comparação aprovado deve ser preservado. Sua íntegra ainda
   precisa ser recuperada; não preencha lacunas com parâmetros novos.
-- A programação foi retomada a pedido do usuário: M04, M05 e M06 têm núcleos
-  de pesquisa; o próximo bloco é integrar o motor cronológico com cenários
-  sintéticos. M01 e a preparação de M02 continuam como
+- O usuário adotou os cinco objetivos de docs/research_objectives.md como foco.
+  M04/M05/M06 e o motor cronológico foram integrados em cenários inventados.
+  A prioridade é fechar o pacote de dados/regras do primeiro diagnóstico,
+  sem acrescentar novos módulos por padrão. M01 e a preparação de M02 continuam como
   condições para avaliar desempenho. Não execute novos backtests, replays de
   carteira ou treinamentos antes de verificar dados e referência original.
   Os testes sintéticos dos módulos podem ser executados.

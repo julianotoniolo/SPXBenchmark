@@ -14,8 +14,9 @@ baselines anteriores do MTF e do Global Investment Radar.
 
 Os perfis novos são rascunhos de pesquisa. O programa explica candidaturas,
 reserva risco e caixa hipotéticos e verifica saídas com cronologia explícita.
-Não executa backtests de mercado ou ordens. A próxima programação é a integração
-do motor de carteira, começando por cenários sintéticos.
+Não executa backtests de mercado ou ordens. O motor cronológico está integrado
+para cenários sintéticos. O trabalho segue os [cinco objetivos prioritários](docs/research_objectives.md),
+começando pelo pacote de dados/regras para o primeiro ensaio diagnóstico.
 
 ## Executar os testes
 
@@ -122,6 +123,15 @@ usam `Decimal`. São hipóteses de pesquisa, sem garantia de preenchimento ou
 perda máxima. A demonstração integrada e o contrato dos insumos estão em
 [M06: risco, posições e saídas](docs/risk_exits.md).
 
+## Verificar a integração cronológica
+
+`simulate-synthetic` conecta sinais de fechamento, planos da abertura seguinte,
+saídas e marcações em um diário de carteira. Só aceita fixtures identificadas
+como inventadas. Conserva o prefixo resolvido quando falta dado ou cronologia,
+sem presumir o resultado da sessão incompleta. Os passos para reproduzir a
+compra, atualização de stop e gap fictícios estão em
+[motor cronológico](docs/chronological_engine.md).
+
 ## Auditar o pacote GIR arquivado
 
 ```bash
@@ -156,6 +166,8 @@ Os dados e relatórios detalhados dessa execução permanecem no acervo privado.
 - [VCP, pivô e observação de entradas](docs/vcp_entries.md)
 - [Risco, posições e saídas](docs/risk_exits.md)
 - [Preparação para o motor de carteira e backtesting](docs/backtest_readiness.md)
+- [Motor cronológico integrado em dados inventados](docs/chronological_engine.md)
+- [Cinco objetivos específicos prioritários](docs/research_objectives.md)
 - [Registro de referências](registry/baselines.json)
 
 Os documentos públicos são resumos operacionais. Os materiais privados

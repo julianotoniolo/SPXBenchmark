@@ -113,5 +113,5 @@ podem perder padrões válidos com platôs; raio, janelas e tolerâncias influen
 a detecção. O estágio de tendência é conferido na avaliação atual; não há prova
 automática de sua manutenção durante toda a base. Fundamentos, regime, risco,
 saídas e contabilização permanecem módulos separados. O primeiro núcleo M06
-está em [risco e saídas](risk_exits.md). A próxima programação é a integração
-do motor de carteira, antes do backtesting com dados e especificação verificados.
+está em [risco e saídas](risk_exits.md), e a integração em [motor cronológico](chronological_engine.md).
+O próximo passo é fechar dados e especificação do primeiro ensaio diagnóstico.

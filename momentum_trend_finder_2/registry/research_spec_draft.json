@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "spec_id": "mtf2_core_0.4_draft",
+  "spec_id": "mtf2_core_0.5_draft",
   "updated_on": "2026-12-18",
   "methodology_status": "draft",
   "market_backtests_enabled": false,
@@ -17,6 +17,10 @@
     {
       "path": "configs/risk_execution_research_draft.json",
       "sha256": "06b1c6cef3ed0a3940587b58cfa61babbf89c23bb612650469efeda6106226aa"
+    },
+    {
+      "path": "configs/engine_synthetic_research_draft.json",
+      "sha256": "ed14b7d2f117ff5b50176ce398ac9a3a63e4eb7ea5736aa7f1c817f8011b647b"
     }
   ],
   "timing": {
@@ -30,15 +34,43 @@
   "implemented": [
     "M04 technical screen and RS proxy",
     "M05 geometric candidate and volume chronology",
-    "M06 draft cash/risk reservations and single-bar exit/accounting primitives"
+    "M06 draft cash/risk reservations and single-bar exit/accounting primitives",
+    "chronological portfolio engine validated with synthetic fixtures only"
   ],
   "pending": [
-    "chronological portfolio driver",
     "methodology review and independent VCP labels",
     "market regime and exposure feedback specification",
     "economic data, nominal prices and corporate actions",
     "original baseline and complete validation protocol recovery",
     "comparable benchmark conventions and temporal validation"
   ],
-  "strategy_evaluation_performed": false
+  "strategy_evaluation_performed": false,
+  "research_objectives": [
+    {
+      "id": "O1",
+      "objective": "engine and first diagnostic backtest",
+      "status": "engine_integrated_synthetic_only_market_diagnostic_pending"
+    },
+    {
+      "id": "O2",
+      "objective": "simple controls, VCP and SPY/QQQ comparison",
+      "status": "planned"
+    },
+    {
+      "id": "O3",
+      "objective": "attribute selection, exposure, concentration, costs and exits",
+      "status": "planned_ledger_available"
+    },
+    {
+      "id": "O4",
+      "objective": "test predefined stability and sensitivity",
+      "status": "planned"
+    },
+    {
+      "id": "O5",
+      "objective": "prospective tracking of a frozen version",
+      "status": "planned_not_started"
+    }
+  ],
+  "synthetic_engine_implemented": true
 }

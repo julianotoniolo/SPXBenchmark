@@ -144,8 +144,8 @@ SHA-256 e mantém `portfolio_mutated=false` e `execution_assumed=false`.
 
 ## Próxima etapa
 
-Integrar um motor cronológico de carteira e validar suas transições somente
-com cenários sintéticos. Ainda faltam política definitiva de saídas/parciais,
+O [motor cronológico](chronological_engine.md) foi integrado e suas transições
+verificadas com cenários sintéticos. Ainda faltam política definitiva de saídas/parciais,
 exposição adaptativa, regime, decisões sobre IPOs/universo de RS, validação
 independente de VCP, eventos corporativos e dados verificados. O registro
 [da especificação em rascunho](../registry/research_spec_draft.json) mantém

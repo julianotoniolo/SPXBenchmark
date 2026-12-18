@@ -13,6 +13,7 @@ from .screen import screen_files
 from .vcp import scan_setup_files
 from .plans import plan_entry_files
 from .risk import json_default
+from .engine_io import simulate_fixture_files
 
 
 def main(argv=None):
@@ -51,6 +52,17 @@ def main(argv=None):
     plans.add_argument("--calendar", type=Path, required=True)
     plans.add_argument("--risk-profile", type=Path, required=True)
     plans.add_argument("--output", type=Path)
+    simulation = commands.add_parser("simulate-synthetic", help="Integrate the portfolio engine on invented fixtures only")
+    simulation.add_argument("prices", type=Path)
+    simulation.add_argument("--fixture", type=Path, required=True)
+    simulation.add_argument("--calendar", type=Path, required=True)
+    simulation.add_argument("--profile", type=Path, required=True)
+    simulation.add_argument("--vcp-profile", type=Path, required=True)
+    simulation.add_argument("--risk-profile", type=Path, required=True)
+    simulation.add_argument("--engine-profile", type=Path, required=True)
+    simulation.add_argument("--start", type=date.fromisoformat, required=True)
+    simulation.add_argument("--end", type=date.fromisoformat, required=True)
+    simulation.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     if args.output:
         if args.command == "audit-prices":
@@ -61,6 +73,9 @@ def main(argv=None):
                 sources.append(args.vcp_profile)
         elif args.command == "plan-entries":
             sources = [args.setups, args.portfolio, args.openings, args.calendar, args.risk_profile]
+        elif args.command == "simulate-synthetic":
+            sources = [args.prices, args.fixture, args.calendar, args.profile,
+                       args.vcp_profile, args.risk_profile, args.engine_profile]
         else:
             sources = [args.archive]
         if any(p is not None and
@@ -82,10 +97,15 @@ def main(argv=None):
             report = scan_setup_files(args.prices, calendar_path=args.calendar,
                                       universe_path=args.universe, profile_path=args.profile,
                                       vcp_profile_path=args.vcp_profile, as_of=args.as_of)
-        else:
+        elif args.command == "plan-entries":
             report = plan_entry_files(args.setups, portfolio_path=args.portfolio,
                                       openings_path=args.openings, calendar_path=args.calendar,
                                       risk_profile_path=args.risk_profile)
+        else:
+            report = simulate_fixture_files(args.prices, fixture_path=args.fixture, calendar_path=args.calendar,
+                profile_path=args.profile, vcp_profile_path=args.vcp_profile,
+                risk_profile_path=args.risk_profile, engine_profile_path=args.engine_profile,
+                start=args.start, end=args.end)
         rendered = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False, default=json_default) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
