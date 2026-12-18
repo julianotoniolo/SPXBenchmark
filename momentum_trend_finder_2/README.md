@@ -14,9 +14,11 @@ baselines anteriores do MTF e do Global Investment Radar.
 
 Os perfis novos são rascunhos de pesquisa. O programa explica candidaturas,
 reserva risco e caixa hipotéticos e verifica saídas com cronologia explícita.
-Não executa backtests de mercado ou ordens. O motor cronológico está integrado
-para cenários sintéticos. O trabalho segue os [cinco objetivos prioritários](docs/research_objectives.md),
-começando pelo pacote de dados/regras para o primeiro ensaio diagnóstico.
+Não envia ordens. O motor cronológico possui testes sintéticos e um adaptador
+para [diagnóstico histórico congelado](docs/frozen_diagnostic.md), condicionado
+a dados, escopo, código e regras identificados por hashes. Não há otimização
+automática nem liberação geral para pesquisa de desempenho. O trabalho segue
+os [cinco objetivos prioritários](docs/research_objectives.md).
 
 ## Executar os testes
 

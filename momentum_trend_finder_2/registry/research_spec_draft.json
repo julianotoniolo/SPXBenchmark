@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "spec_id": "mtf2_core_0.5_draft",
+  "spec_id": "mtf2_core_0.6_draft",
   "updated_on": "2026-12-18",
   "methodology_status": "draft",
   "market_backtests_enabled": false,
@@ -35,7 +35,8 @@
     "M04 technical screen and RS proxy",
     "M05 geometric candidate and volume chronology",
     "M06 draft cash/risk reservations and single-bar exit/accounting primitives",
-    "chronological portfolio engine validated with synthetic fixtures only"
+    "chronological engine with synthetic tests and a hash-gated observed-data diagnostic adapter",
+    "explicit first-open benchmark purchase, costs and ex-date dividend receivables without reinvestment"
   ],
   "pending": [
     "methodology review and independent VCP labels",
@@ -44,12 +45,12 @@
     "original baseline and complete validation protocol recovery",
     "comparable benchmark conventions and temporal validation"
   ],
-  "strategy_evaluation_performed": false,
+  "strategy_evaluation_performed": true,
   "research_objectives": [
     {
       "id": "O1",
       "objective": "engine and first diagnostic backtest",
-      "status": "engine_integrated_synthetic_only_market_diagnostic_pending"
+      "status": "limited_first_diagnostic_completed_economic_validation_pending"
     },
     {
       "id": "O2",
@@ -72,5 +73,9 @@
       "status": "planned_not_started"
     }
   ],
-  "synthetic_engine_implemented": true
+  "synthetic_engine_implemented": true,
+  "frozen_diagnostic_enabled": true,
+  "diagnostic_scope": "hash-gated event-free fixed-cohort retrospective pilot only; private artifacts",
+  "strategy_evaluation_scope": "limited operational diagnostic, not economic validation or original reproduction",
+  "diagnostic_entry_uncertainty": "no entry without affirmative VCP evidence; log unknown setups; unknown trend/RS and held-position ambiguity still halt"
 }

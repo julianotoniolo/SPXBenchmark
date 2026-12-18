@@ -1,4 +1,4 @@
-"""Chronological integration on explicitly invented data; market runs are disabled."""
+"""Chronological integration; observed runs enter through a frozen diagnostic adapter."""
 
 from dataclasses import asdict, dataclass, replace
 from datetime import date
@@ -28,6 +28,20 @@ def simulate_synthetic_portfolio(histories, *, sessions, universe_by_date, secur
     """Integrate signals, next-open plans, old stops, close decisions and a cash ledger."""
     if data_kind != "synthetic":
         raise ValueError("Market backtests are disabled: this engine accepts synthetic data only")
+    return _simulate_portfolio(histories, sessions=sessions, universe_by_date=universe_by_date,
+        securities=securities, initial_portfolio=initial_portfolio, start=start, end=end,
+        trend_profile=trend_profile, vcp_profile=vcp_profile, risk_profile=risk_profile,
+        costs=costs, engine_profile=engine_profile, data_kind=data_kind)
+
+
+def _simulate_portfolio(histories, *, sessions, universe_by_date, securities,
+                        initial_portfolio, start, end, trend_profile, vcp_profile,
+                        risk_profile, costs, engine_profile, data_kind, unresolved_setups="halt"):
+    """Shared core. Observed files must pass diagnostic.run_frozen_diagnostic first."""
+    if data_kind not in ("synthetic", "market"):
+        raise ValueError("Unknown data kind")
+    if unresolved_setups not in ("halt", "no_entry_and_log"):
+        raise ValueError("Declare the frozen entry-uncertainty policy")
     if (not isinstance(initial_portfolio, Portfolio) or not isinstance(trend_profile, TrendProfile)
             or not isinstance(vcp_profile, VcpProfile) or not isinstance(risk_profile, RiskProfile)
             or not isinstance(costs, CostModel) or not isinstance(engine_profile, EngineProfile)):
@@ -65,25 +79,27 @@ def simulate_synthetic_portfolio(histories, *, sessions, universe_by_date, secur
             raise ValueError("Initial position mark does not match its declared closing session")
         if position.mark <= position.stop:
             raise ValueError("Initial state contains an unprocessed active-stop breach")
-    report = {"schema_version": 1, "report_kind": "synthetic_chronological_portfolio",
-              "data_kind": "synthetic", "status": "PASS", "start": start, "end": end,
-              "methodology_status": "draft_not_approved_for_market_backtesting",
+    market = data_kind == "market"
+    report = {"schema_version": 1, "report_kind": "limited_market_diagnostic" if market else "synthetic_chronological_portfolio",
+              "data_kind": data_kind, "status": "PASS", "start": start, "end": end,
+              "methodology_status": "frozen_diagnostic_only" if market else "draft_not_approved_for_market_backtesting",
               "profiles": {"trend": asdict(trend_profile), "vcp": asdict(vcp_profile),
                            "risk": asdict(risk_profile), "costs": asdict(costs), "engine": asdict(engine_profile)},
               "initial_portfolio": initial_portfolio, "final_portfolio": initial_portfolio,
               "daily_states": [], "daily_plans": [], "signals": [], "events": [],
-              "issues": [], "synthetic_simulation_performed": True,
-              "market_backtest_performed": False, "strategy_evaluation_performed": False,
+              "unresolved_setup_policy": unresolved_setups, "unresolved_setup_observations": [],
+              "issues": [], "synthetic_simulation_performed": not market,
+              "market_backtest_performed": market, "strategy_evaluation_performed": market,
               "economic_certification": False, "financial_orders_sent": False,
               "ordering": ["prior-close signals and budgets", "opening-only entry plans",
                            "old stop/target and pending exits", "closing marks and next-session stop decisions",
                            "current-close signals for the following session"],
-              "limitations": ["Only synthetic raw-price, single-currency, integer-long fixtures are accepted",
+              "limitations": ["Only event-free raw-price, single-currency, integer-long panels are accepted",
                               "Opening exits and intraday proceeds cannot finance entries in the same session",
                               "Entry budgets use frozen prior-close equity and marks, not an opening revaluation",
                               "No forced final liquidation, dividends, corporate actions, leverage, FX or automatic partial policy",
                               "Daily stop/target ambiguity stops before committing the unresolved session",
-                              "No market returns, benchmark comparison or evidence of economic edge is produced"]}
+                              "A diagnostic is not an original-baseline reproduction or evidence of economic edge"]}
 
     def halt(day, reason, *, details=None, failed=False):
         report["status"] = "FAIL" if failed else "INCOMPLETE"
@@ -96,10 +112,10 @@ def simulate_synthetic_portfolio(histories, *, sessions, universe_by_date, secur
         universe = universe_by_date.get(day)
         if universe is None:
             return None, "universe_missing"
-        if (not isinstance(universe, dict) or universe.get("data_kind") != "synthetic"
+        if (not isinstance(universe, dict) or universe.get("data_kind") != data_kind
                 or universe.get("price_basis") != "raw" or not isinstance(universe.get("currency"), str)
                 or not universe["currency"].strip()):
-            raise ValueError("Each synthetic universe must declare raw prices and a currency")
+            raise ValueError("Each universe must declare the run's data kind, raw prices and a currency")
         members = universe.get("members")
         if not isinstance(members, list) or not members:
             raise ValueError("Explicit dated universe members are required")
@@ -115,11 +131,19 @@ def simulate_synthetic_portfolio(histories, *, sessions, universe_by_date, secur
         signal = scan_universe_setups(histories, sessions=days, as_of=day, universe=universe,
                                       trend_profile=trend_profile, profile=vcp_profile)
         if signal["status"] != "PASS":
-            return signal, "close_screen_incomplete"
+            if unresolved_setups == "halt" or signal["trend_screen"]["status"] != "PASS":
+                return signal, "close_screen_incomplete"
+            # Unknown pattern evidence cannot create an entry. Missing trend/RS
+            # data still halt; held-position execution ambiguity also still halts.
+            unknown = [r["security_id"] for r in signal["results"]
+                       if r["vcp"]["status"] != "PASS" or r["entry_candidate"] is None]
+            report["unresolved_setup_observations"].append({"session": day,
+                "security_ids": unknown, "policy": "No new entry without affirmative evidence"})
         return signal, None
 
     def ordered_candidates(signal, day):
-        by_id = {row["security_id"]: row for row in signal["results"] if row["entry_candidate"] is True}
+        by_id = {row["security_id"]: row for row in signal["results"]
+                 if row["entry_candidate"] is True and row["vcp"]["status"] == "PASS"}
         return [by_id[identity] for identity in universe_by_date[day]["allocation_priority"] if identity in by_id]
 
     prior_signal, issue = close_signal(state.as_of)

@@ -1,4 +1,4 @@
-"""Offline audits and causal research screening; no backtests or financial orders."""
+"""Offline research checks and frozen diagnostics; no financial orders."""
 
 import argparse
 import csv
@@ -14,6 +14,7 @@ from .vcp import scan_setup_files
 from .plans import plan_entry_files
 from .risk import json_default
 from .engine_io import simulate_fixture_files
+from .diagnostic import run_frozen_diagnostic
 
 
 def main(argv=None):
@@ -63,9 +64,17 @@ def main(argv=None):
     simulation.add_argument("--start", type=date.fromisoformat, required=True)
     simulation.add_argument("--end", type=date.fromisoformat, required=True)
     simulation.add_argument("--output", type=Path)
+    diagnostic = commands.add_parser("run-diagnostic", help="Run one hash-frozen, event-free observed-data diagnostic")
+    diagnostic.add_argument("manifest", type=Path)
+    diagnostic.add_argument("--expected-sha256", required=True)
+    diagnostic.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     if args.output:
-        if args.command == "audit-prices":
+        if args.command == "run-diagnostic":
+            if args.output.exists():
+                parser.error("A diagnostic must not overwrite any existing artifact")
+            sources = [args.manifest]
+        elif args.command == "audit-prices":
             sources = [args.prices, args.metadata, args.calendar]
         elif args.command in ("screen-universe", "scan-setups"):
             sources = [args.prices, args.calendar, args.universe, args.profile]
@@ -101,6 +110,8 @@ def main(argv=None):
             report = plan_entry_files(args.setups, portfolio_path=args.portfolio,
                                       openings_path=args.openings, calendar_path=args.calendar,
                                       risk_profile_path=args.risk_profile)
+        elif args.command == "run-diagnostic":
+            report = run_frozen_diagnostic(args.manifest, expected_sha256=args.expected_sha256)
         else:
             report = simulate_fixture_files(args.prices, fixture_path=args.fixture, calendar_path=args.calendar,
                 profile_path=args.profile, vcp_profile_path=args.vcp_profile,

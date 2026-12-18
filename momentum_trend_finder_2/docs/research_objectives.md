@@ -6,7 +6,7 @@ As decisões metodológicas relevantes continuam sujeitas à revisão humana.
 
 | Objetivo | Entrega e critério de conclusão | Estado atual |
 | --- | --- | --- |
-| 1. Fechar o motor e o primeiro backtest diagnóstico | Motor cronológico verificável, dados e regras congelados, operações e curva de patrimônio rastreáveis | Motor integrado e testado em dados inventados. Primeiro ensaio de mercado ainda pendente de liberação de dados/especificação |
+| 1. Fechar o motor e o primeiro backtest diagnóstico | Motor cronológico verificável, dados e regras congelados, operações e curva de patrimônio rastreáveis | Motor testado e primeiro diagnóstico histórico limitado preservado privadamente; validação econômica e reprodução original continuam pendentes |
 | 2. Comparar controles simples | Tendência/RS, versão com VCP, SPY e QQQ, com convenções explícitas e risco/custos comparáveis | Planejado; não escolher o controle ou benchmark vencedor depois dos resultados |
 | 3. Examinar a origem do resultado | Separar contribuição de seleção, exposição ao mercado, concentração, custos e saídas | Registro de operações/caixa disponível no motor sintético; atribuição empírica ainda pendente |
 | 4. Verificar estabilidade | Períodos, critérios e análises de sensibilidade predefinidos, contabilizando todas as variantes | Planejado; histórico GIR já examinado não será chamado de evidência prospectiva nova |
@@ -14,10 +14,12 @@ As decisões metodológicas relevantes continuam sujeitas à revisão humana.
 
 ## Prioridade imediata
 
-O próximo trabalho dentro do objetivo 1 é fechar o pacote mínimo do primeiro
-ensaio: universo/período definidos, fontes e níveis de preço conciliados,
-calendário e benchmarks comparáveis, parâmetros revisados e identidade da
-referência registrada. A integração concluída não constitui liberação financeira.
+O objetivo 1 recebeu um primeiro ensaio operacional limitado, condicionado a
+[congelamentos de dados, regras e código](frozen_diagnostic.md). Seus dados e
+resultados permanecem privados. Isso não certifica a base global, reproduz o
+MTF 1.0 ou demonstra benefício econômico. O próximo trabalho é especificar o
+controle do objetivo 2 e revisar o detector de forma independente antes de
+novas execuções. O ensaio concluído não constitui liberação financeira geral.
 
 Não se adicionam ML, agente ou novos filtros por padrão enquanto esse ciclo
 inicial não tiver produzido uma decisão verificável. Experimentos posteriores

@@ -31,7 +31,7 @@ M06 acrescenta dimensionamento por stop estrutural e custos, reservas sequenciai
 de caixa/risco, limites de posição/emissor e primitivas de saídas. Gaps não são
 preenchidos artificialmente no stop, conflitos stop/alvo ficam sem resultado
 inventado e trailing calculado ao fechamento só pode atuar na sessão seguinte.
-O núcleo foi verificado com cenários inventados, sem executar uma carteira de mercado.
+O núcleo foi verificado com cenários inventados, com verificação sintética de entradas e saídas.
 
 Na versão 0.5.0, o motor cronológico conecta esses componentes e registra sinais,
 planos, entradas, saídas, caixa e posições por sessão em dados inventados.
@@ -66,10 +66,12 @@ Recuperar fontes e configurações originais, conferir a qualidade dos dados,
 reconciliar divergências documentais e identificar a referência exata a repetir.
 Essa preparação não está concluída apenas porque o verificador foi implementado.
 O desenvolvimento do núcleo pode avançar enquanto essa preparação ocorre.
-A integração cronológica foi verificada com cenários sintéticos. O próximo
-trabalho é fechar dados, escopo e regras do primeiro ensaio do objetivo 1.
-A revisão dos perfis e a verificação dos dados/referência continuam
-anteriores à reprodução e ao backtesting. Detalhes em [núcleo técnico](technical_screen.md),
+A versão 0.6.0 mantém os quatro perfis numéricos e acrescenta um
+[adaptador congelado](frozen_diagnostic.md). O primeiro diagnóstico limitado
+foi registrado privadamente, sem substituir a reprodução do MTF 1.0 ou
+certificar dados/eficácia para pesquisa geral. M01/M02 continuam pendentes
+fora do recorte verificado; controles e revisão do detector precisam de
+especificação anterior a novas execuções. Detalhes em [núcleo técnico](technical_screen.md),
 [VCP e entradas](vcp_entries.md), [risco e saídas](risk_exits.md) e
 [preparação do backtesting](backtest_readiness.md).
 O foco completo está nos [cinco objetivos](research_objectives.md).

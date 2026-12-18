@@ -13,6 +13,11 @@ SPXBenchmark existente na raiz e mantenha as mudanças restritas à tarefa.
   condições para avaliar desempenho. Não execute novos backtests, replays de
   carteira ou treinamentos antes de verificar dados e referência original.
   Os testes sintéticos dos módulos podem ser executados.
+- O usuário autorizou o primeiro diagnóstico limitado com dados conferidos e
+  regras congeladas. Use somente o adaptador docs/frozen_diagnostic.md, com
+  hashes de dados/perfis e código conferidos antes da execução. Não trate esse
+  ensaio como reprodução do MTF 1.0, validação fora da amostra ou aprovação
+  permanente dos perfis. Preserve todas as limitações e resultados privados.
 - Mudanças metodológicas relevantes precisam da aprovação humana prevista
   no projeto. Correções de infraestrutura não são aprovação de uma estratégia.
 - Resultados antigos permanecem vinculados às versões que os produziram.
