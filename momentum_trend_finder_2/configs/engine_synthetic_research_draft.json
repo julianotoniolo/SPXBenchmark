@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "methodology_status": "draft",
+  "parameters": {
+    "profile_id": "chronological_synthetic_v1",
+    "exit_on_known_trend_failure": false
+  },
+  "conventions": [
+    "Synthetic data only; no market backtest is enabled.",
+    "Prior-close signals and budgets determine entry plans using only the next opening.",
+    "Same-session exit proceeds do not fund new entries; initial holdings still consume capacity at allocation time.",
+    "Old stops/targets act before closing decisions. Close-derived changes can act next session only.",
+    "An unresolved session is not committed. The output retains its valid prefix and explicitly identifies the stopping point.",
+    "Remaining positions are marked at the final close, without a forced final liquidation."
+  ]
+}

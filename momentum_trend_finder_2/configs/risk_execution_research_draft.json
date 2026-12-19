@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "methodology_status": "draft",
+  "parameters": {
+    "profile_id": "structural_stop_decimal_research_v1",
+    "risk_fraction": "0.005",
+    "max_position_fraction": "0.10",
+    "max_gross_fraction": "1.0",
+    "max_open_risk_fraction": "0.03",
+    "max_positions": 10,
+    "max_stop_fraction": "0.08",
+    "trailing_fraction": "0.10",
+    "target_r_multiple": null
+  },
+  "costs": {
+    "commission_bps": "10",
+    "slippage_bps": "5",
+    "fixed_fee": "0"
+  },
+  "notes": [
+    "Illustrative research parameters only; not an approved investment methodology or broker fee schedule.",
+    "Size integer long shares using the structural final low, costs and frozen prior-close equity. Do not tighten the stop to force a trade.",
+    "The 0.5% risk budget, 8% distance cap and ten-position ceiling resemble earlier research settings; no baseline is changed.",
+    "Market gaps may exceed planned losses. Stop/target conflicts are unresolved without intraday chronology.",
+    "Trailing changes are computed after the close and can affect only the next session. No continuous broker trailing stop is replicated.",
+    "Monetary arithmetic is Decimal without broker-specific fee or tick rounding. No leverage, FX, dividends, corporate actions or liquidity model."
+  ]
+}
