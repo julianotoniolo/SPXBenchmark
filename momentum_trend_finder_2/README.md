@@ -174,3 +174,12 @@ Os dados e relatórios detalhados dessa execução permanecem no acervo privado.
 
 Os documentos públicos são resumos operacionais. Os materiais privados
 permanecem no acervo de pesquisa, com seus resultados e versões preservados.
+
+## Comparar a referência MIT de VCP
+
+O usuário escolheu os calculadores VCP do TraderMonty como referência externa.
+A versão e a atribuição MIT estão em [third_party/tradermonty_vcp](third_party/tradermonty_vcp/README.md).
+O experimento [de comparação offline](docs/mit_reference_comparison.md) reutiliza
+classificações históricas congeladas e observa os descritores externos no mesmo
+fechamento de formação. Não altera o motor nem calcula retornos de carteira.
+O pacote `mtf2` da versão 0.6.0 e os quatro perfis permanecem preservados.

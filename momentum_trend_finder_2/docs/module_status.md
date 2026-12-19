@@ -1,6 +1,6 @@
 # Estado dos módulos
 
-Atualizado em 18/12/2026. Implementação, reprodução e eficácia financeira
+Atualizado em 19/12/2026. Implementação, reprodução e eficácia financeira
 são marcos diferentes. Não são atribuídos percentuais de conclusão.
 
 | Módulo | Evidência preservada | Próxima pendência |
@@ -9,7 +9,7 @@ são marcos diferentes. Não são atribuídos percentuais de conclusão.
 | M02 - Baseline Reproduction | Referências registradas; pacote GIR localizado | Recuperar código/dados originais MTF e verificar condições de reprodução |
 | M03 - Market Regime | Experimentos anteriores preservados | Demonstrar benefício consistente dos filtros e da exposição |
 | M04 - Stock Selection and Relative Strength | Núcleo novo executável com oito critérios, RS experimental e testes sintéticos; perfil de pesquisa de 2013 separado dos baselines | Revisar convenções, universo do RS e fundamentos históricos antes dos backtests |
-| M05 - VCP and Entry Optimization | Detector experimental de contrações integrado a M04, pivô congelado em t-1 e confirmação de volume em t; testes sintéticos | Validar parâmetros e classificação com gráficos rotulados de forma independente |
+| M05 - VCP and Entry Optimization | Detector original preservado; calculadores MIT externos fixados e adaptador de comparação isolado, sem integração de ordens; testes sintéticos | Revisar divergências de classificação em gráficos, com rótulos independentes; comparação de padrões não demonstra eficácia financeira |
 | M06 - Exit and Portfolio Management | Núcleo de risco/saídas e motor cronológico integrados; diário de sinais, custos, caixa e posições conferido em dados inventados | Primeiro diagnóstico limitado preservado no acervo privado; ampliar validação e revisar eficácia financeira |
 | M07 - Performance Lab | Experimentos anteriores e utilitário SPXBenchmark identificados | Reconciliar referências e convenções dos benchmarks |
 | M08 - Machine Learning | Ridge e Gradient Boosting já experimentados | Preservar resultados; eficácia preditiva ainda não demonstrada |
@@ -27,3 +27,8 @@ O próximo experimento de controle e a revisão independente do detector precisa
 de especificação anterior aos resultados. A programação de M04 já pode ser revisada
 em [núcleo técnico](technical_screen.md), a de M05 em [VCP e entradas](vcp_entries.md),
 e a de M06 em [risco e saídas](risk_exits.md).
+
+A escolha MIT foi implementada em área isolada, com licença/atribuição e hashes
+dos arquivos de origem preservados. O comparador não executa carteira; detalhes
+em [referência MIT](mit_reference_comparison.md). Os testes somam 188, incluindo
+16 novos do adaptador. Dados e resultados da comparação permanecem privados.

@@ -27,3 +27,10 @@ SPXBenchmark existente na raiz e mantenha as mudanças restritas à tarefa.
   sintéticos. Nenhuma função desta base envia ordens financeiras.
 
 Verificação local: `python -m unittest discover -s tests -v` a partir deste diretório.
+
+- Em 19/12/2026 o usuário escolheu seguir com a referência MIT de VCP do
+  TraderMonty. A incorporação e a comparação offline ficam em `third_party/`
+  e `experiments/`, preservando os arquivos recebidos e a atribuição.
+  Não ativar automaticamente os descritores na carteira nem aplicar a proposta
+  de stop comum do objetivo 2. Classificações comparadas não são novas ordens,
+  retorno financeiro ou rótulos independentes de verdade.
