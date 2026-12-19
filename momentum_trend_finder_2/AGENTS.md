@@ -34,3 +34,9 @@ Verificação local: `python -m unittest discover -s tests -v` a partir deste di
   Não ativar automaticamente os descritores na carteira nem aplicar a proposta
   de stop comum do objetivo 2. Classificações comparadas não são novas ordens,
   retorno financeiro ou rótulos independentes de verdade.
+
+- Em 19/12/2026 o usuário pediu revisão dos gráficos e posterior avaliação de
+  rentabilidade com o detector MIT. O diagnóstico A/B descrito em
+  docs/mit_profitability.md fica autorizado em experimento separado, com
+  revisão assistida explicitada e novo congelamento antes do resultado.
+  O stop comum do ensaio não altera o perfil original nem seu baseline.

@@ -183,3 +183,7 @@ O experimento [de comparação offline](docs/mit_reference_comparison.md) reutil
 classificações históricas congeladas e observa os descritores externos no mesmo
 fechamento de formação. Não altera o motor nem calcula retornos de carteira.
 O pacote `mtf2` da versão 0.6.0 e os quatro perfis permanecem preservados.
+
+A etapa posterior, solicitada pelo usuário após a revisão dos gráficos, está
+em [diagnóstico financeiro MIT A/B](docs/mit_profitability.md). Ela usa recibo
+próprio e regras comuns de risco/custos, separadas dos baselines congelados.
